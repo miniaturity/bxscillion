@@ -1,22 +1,43 @@
 <script lang="ts">
     let {
         input = $bindable(),
-        time
+        time,
+        disabled = false,
+        onsubmit
     }: {
         input: string;
         time: number;
+        disabled?: boolean;
+        onsubmit?: () => void;
     } = $props();
+
+    let el = $state<HTMLInputElement>();
+
+    function handleSubmit(e: SubmitEvent) {
+        e.preventDefault();
+        if (!disabled) onsubmit?.();
+    }
+
+    $effect(() => {
+        if (!disabled) el?.focus();
+    });
 </script>
 
-<div class="input-wrapper">
-    <div class="time">
-        {time}
-    </div>
-    <input class="input" type="text" bind:value={input} placeholder="Type your answer...">
-    <button class="submit">
+<form class="input-wrapper" onsubmit={handleSubmit}>
+    <div class="time">{time}</div>
+    <input
+        class="input"
+        type="text"
+        bind:this={el}
+        bind:value={input}
+        {disabled}
+        autocomplete="off"
+        placeholder="Type your answer..."
+    />
+    <button class="submit" type="submit" {disabled} aria-label="Submit answer">
         <span class="symbol_a">arrow_upward</span>
     </button>
-</div>
+</form>
 
 <style lang="scss">
 
@@ -103,6 +124,10 @@
             background: conic-gradient(from var(--rotation), #f45f5f, #589cfc, #f6d02a, #aafbc0, #d070f0);
             animation: rotate 5s linear infinite;
             z-index: -1;
+        }
+
+        @media (max-width: 768px) {
+            align-self: center;
         }
     }
 

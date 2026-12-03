@@ -146,4 +146,9 @@
 		font-family: "GoogleSymbols";
 		src: url("/fonts/GoogleSymbols.ttf");
 	}
+
+	@font-face {
+		font-family: "PaperMono";
+		src: url("/fonts/PaperMono[wght].ttf");
+	}
 </style>

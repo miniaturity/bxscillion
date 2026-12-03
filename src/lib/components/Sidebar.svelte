@@ -55,6 +55,10 @@
         top: 0;
         background-color: var(--page-bg);
         z-index: 97;
+
+        @media (max-width: 768px) {
+            display: none;
+        }
     }
     .sidebar.closed {
         width: 4.75rem;

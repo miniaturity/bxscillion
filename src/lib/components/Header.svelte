@@ -38,6 +38,10 @@
         top: 0;
         background-color: var(--page-bg);
         z-index: 99;
+
+        @media (max-width: 768px) {
+            display: none;
+        }
     }
 
     .h-pfp {

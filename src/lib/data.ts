@@ -9,15 +9,25 @@ export interface IClassCard {
 }
 
 export const RARITY_VALUES: Record<Rarity, number> = {
-    krillion: 25,
+    krillion: 20,
     deepcut: 15,
     rare: 8,
     schooler: 4,
-    surface: 2
+    clever: 3,
+    surface: 2,
+}
+
+export const RARITY_COLORS: Record<Rarity, string> = {
+    krillion: "#ffc66b",
+    deepcut: "#a74ed3",
+    rare: "#f53535",
+    schooler: "#89b6eb",
+    surface: "#b0b0b0",
+    clever: "#ffc66b"
 }
 
 export const ExampleClass: IClassCard = {
-    id: "1",
+    id: "0",
     title: "Question Set 1",
     subtitle: "Bronx Science Krillion",
     teacher: "Rayhan Alwi",

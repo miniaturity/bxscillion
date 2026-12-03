@@ -27,6 +27,18 @@
 
 <style lang="scss">
 
+    @keyframes enter {
+        from {
+            opacity: 0;
+            transform: translateY(-5%);
+            --o: 0;
+        } to {
+            opacity: 1;
+            transform: translateY(0%);
+            --o: 0.7;
+        }
+    }
+
     .icon {
         border-radius: 100%;
 
@@ -60,6 +72,9 @@
         font-family: "GoogleSans";
         font-size: 2rem;
 
+        @media (max-width: 768px) {
+            font-size: 1.5rem;
+        }
         
     }
 
@@ -83,26 +98,15 @@
         background: var(--outset-bg);
 
         padding: 1rem;
-
-        &::before {
-            content: "";
-            position: absolute;
-            width: 100%;
-            height: 100%;
-    
-            border-radius: inherit;
-            
-            opacity: 0.7;
-            filter: blur(40px);
-            background: conic-gradient(from var(--rotation), #f45f5f, #589cfc, #f6d02a, #aafbc0, #d070f0);
-            animation: rotate 5s linear infinite;
-            z-index: -1;
-        }
+        animation: enter 0.4s cubic-bezier(0.215, 0.610, 0.355, 1) forwards;
+        --o: 0;
+        
+        filter: drop-shadow(3px 3px 20px #0000004c);
     }
 
     .q-wrapper {
 
-        min-width: 12rem;
+        min-width: 25rem;
         max-width: 35rem;
         width: 50vw;
         height: 13rem;

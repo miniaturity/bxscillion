@@ -67,6 +67,12 @@
             }
         }
     }
+
+    .selected {
+        border-radius: 1rem;
+        border: .175rem solid var(--link-fill);
+        background-color: rgba(from var(--us-hover) r g b / 0.075);
+    }
     
 
     .left {
