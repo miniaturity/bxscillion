@@ -7,7 +7,6 @@ import { Spring } from "svelte/motion";
 export class GameManager {
     public static readonly TIME_S = 25;
     public static readonly WAIT_MS = 5000;
-    public static readonly SCORE_MULT = 10; // currently unused
     public static readonly F_THRESHOLD = 0.3;
     public static readonly MIN_FUZZY_LEN = 3;
     public static readonly MIN_FUZZY_RATIO = 0.875;
@@ -25,6 +24,8 @@ export class GameManager {
     public history = $state.raw<RoundResult[]>([]);
     public awaitingPressNext = $state<boolean>(false);
 
+    private callback_submit = $state<(out?: SubmissionOut) => void>();
+
     public shownScore = Spring.of(() => this.score, {
         stiffness: 0.005,
         damping: 0.25
@@ -35,7 +36,8 @@ export class GameManager {
     private tickHandle?: ReturnType<typeof setInterval>;
     private waitHandle?: ReturnType<typeof setTimeout>;
 
-    constructor(qs: QuestionSet) {
+    constructor(qs: QuestionSet, submit: (out?: SubmissionOut) => void) {
+        this.callback_submit = submit;
         this.questionSet = qs;
     }
 
@@ -43,7 +45,6 @@ export class GameManager {
         return this.questionSet?.questions.length ?? 0;
     }
 
-    /* #region FLOW */
 
     start() {
         this.clearTimers();
@@ -54,7 +55,6 @@ export class GameManager {
         this.beginQuestion();
     }
 
-    /** Call when the page is torn down. */
     destroy() {
         this.clearTimers();
     }
@@ -72,7 +72,15 @@ export class GameManager {
     private tick() {
         const remaining = Math.ceil((this.deadline - Date.now()) / 1000);
         this.timer = Math.max(0, remaining);
-        if (remaining <= 0) this.finishRound({ points: 0, timedOut: true });
+        if (remaining <= 0) {
+            const result = this.trySubmit(true);
+            this.callback_submit?.(result);
+
+            if (result.status !== "ok") {
+                this.finishRound({ points: 0, timedOut: true });
+            }
+        }
+        
     }
 
     private finishRound(result: RoundResult) {
@@ -82,7 +90,11 @@ export class GameManager {
         this.lastResult = result;
         this.history = [...this.history, result];
         this.state = "waiting";
-        // this.waitHandle = setTimeout(() => this.advance(), GameManager.WAIT_MS);
+    }
+
+    next() {
+        if (this.state !== "waiting") return;
+        this.advance();
     }
 
 
@@ -101,10 +113,6 @@ export class GameManager {
         this.tickHandle = undefined;
         this.waitHandle = undefined;
     }
-
-    /* #endregion */
-
-    /* #region SUBMISSION */
 
     private buildPool(question: Question): PoolEntry[] {
         const pool: PoolEntry[] = [];
@@ -133,7 +141,7 @@ export class GameManager {
     }
 
 
-    trySubmit(): SubmissionOut {
+    trySubmit(forceConfirm: boolean = false): SubmissionOut {
         if (this.state !== "answering")
             return { status: "bad", message: "Not accepting answers right now." };
 
@@ -156,7 +164,7 @@ export class GameManager {
                 };
             }
 
-            if (exact.isAlias) {
+            if (exact.isAlias && !forceConfirm) {
                 const old = this.input;
                 this.input = exact.answer.raw;
                 this.lastInput = { answer: this.input, score: 0 };
@@ -171,7 +179,7 @@ export class GameManager {
 
             const score = this.lastInput?.answer === exact.answer.raw ? this.lastInput.score : 0;
             return this.onValidAnswer(exact.answer, score);
-}
+        }
 
         if (cleanInput.length < GameManager.MIN_FUZZY_LEN) {
             return {
@@ -188,17 +196,14 @@ export class GameManager {
             ignoreLocation: true,
         });
 
-
-
         const search = fuse.search(cleanInput);
         const hit = search.find((r) => {
-                if (r.item.anti.has(cleanInput)) return false;
+            if (r.item.anti.has(cleanInput)) return false;
 
-                const targetLen = r.item.text.length;
-                const lenRatio = Math.min(cleanInput.length, targetLen) / Math.max(cleanInput.length, targetLen);
-                return lenRatio >= GameManager.MIN_FUZZY_RATIO;
-            }
-        );
+            const targetLen = r.item.text.length;
+            const lenRatio = Math.min(cleanInput.length, targetLen) / Math.max(cleanInput.length, targetLen);
+            return lenRatio >= GameManager.MIN_FUZZY_RATIO;
+        });
 
         if (hit) {
             const score = hit.score ?? 0;
@@ -206,6 +211,10 @@ export class GameManager {
             const old = this.input;
             this.input = hit.item.answer.raw;
             this.lastInput = { answer: this.input, score };
+
+            if (forceConfirm) {
+                return this.onValidAnswer(hit.item.answer, score);
+            }
 
             return {
                 status: "hold",
@@ -233,7 +242,6 @@ export class GameManager {
         return { status: "ok", message: `+${points}`, caption: answer.rarity, score };
     }
 
-    /* #endregion */
 }
 
 export class Helpers {

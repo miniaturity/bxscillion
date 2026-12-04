@@ -1,6 +1,6 @@
 <script lang="ts">
     import ClassCard from "#lib/components/home/ClassCard.svelte";
-	import { ExampleClass } from "#lib/data.ts";
+    import { CLASS_CARDS } from "#lib/game/sets.ts";
 
 </script>
 
@@ -38,7 +38,9 @@
 					</div>
 				</header>
 				<div class="s-content">
-					<ClassCard {...ExampleClass} />
+					{#each CLASS_CARDS as card}
+						<ClassCard {...card} />
+					{/each}
 				</div>
 			</div>
 		</section>
@@ -68,6 +70,11 @@
 
 		border-radius: 1.75rem;
 		padding: 0.5rem;
+	}
+
+	.s-content {
+		display: flex;
+		gap: 1rem;
 	}
 
 	.collapse-content {

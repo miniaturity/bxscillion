@@ -1,21 +1,37 @@
 <script lang="ts">
+  import { untrack } from "svelte";
+    import { cubicInOut } from "svelte/easing";
     import { RARITY_COLORS } from "#lib/data.ts";
     import { portal, type Rarity } from "#lib/game/types.ts";
 
-    
     let {
         answer,
         rarity,
-        score
+        score,
+        target, 
+        remPerPoint
     }: {
         answer: string,
         rarity: Rarity,
-        score: number
+        score: number,
+        target: number,
+        remPerPoint: number
     } = $props();
 
+    const SIGN = -1;
+
+    const start = untrack(() => score);
+
+    let progress = $derived(
+        target === start ? 1 : Math.min(1, Math.max(0, (score - start) / (target - start)))
+    );
+
+    let dyRem = $derived((1 - cubicInOut(progress)) * (target - start) * remPerPoint * SIGN);
 </script>
 
-<div class="answer-wrapper" style={`--c: ${RARITY_COLORS[rarity]}; --p: ${score}`} use:portal>
+<div class="answer-wrapper" 
+    style={`--c: ${RARITY_COLORS[rarity]}; --dy: ${dyRem}rem`}
+    use:portal>
     <div class="answer">
         <span class="answer-text">{`"${answer}"`}</span>
     </div>
@@ -40,7 +56,8 @@
         position: absolute;
         top: 50%;
         left: 50%;
-        transform: translateX(-50%) translateY(-50%);
+        transform: translateX(-50%) translateY(calc(-50% + var(--dy, 0rem)));
+        will-change: transform;
         
         --shift-1: oklch(from var(--c) calc(l + 10) c h);
         --shift-2: oklch(from var(--c) l c h);
@@ -73,6 +90,8 @@
         padding: 0.5rem;
         border-radius: var(--std-br);
         border: 2px solid var(--c);
+
+        text-align: center;
     }
 
     .answer-text {

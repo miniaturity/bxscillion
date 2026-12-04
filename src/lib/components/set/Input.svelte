@@ -1,17 +1,28 @@
 <script lang="ts">
+    import type { RoundResult } from "#lib/game/types.ts";
+
     let {
         input = $bindable(),
         time,
+        isLast,
+        onnext,
+        showNext,
         disabled = false,
-        onsubmit
+        onsubmit,
+        result,
     }: {
         input: string;
         time: number;
+        isLast: boolean;
+        onnext: () => void;
+        showNext?: boolean;
         disabled?: boolean;
         onsubmit?: () => void;
+        result?: RoundResult;
     } = $props();
 
     let el = $state<HTMLInputElement>();
+    let next = $state<HTMLButtonElement>();
 
     function handleSubmit(e: SubmitEvent) {
         e.preventDefault();
@@ -20,23 +31,31 @@
 
     $effect(() => {
         if (!disabled) el?.focus();
+
+        if (showNext) next?.focus();
     });
 </script>
 
-<form class="input-wrapper" onsubmit={handleSubmit}>
-    <div class="time">{time}</div>
-    <input
-        class="input"
-        type="text"
-        bind:this={el}
-        bind:value={input}
-        {disabled}
-        autocomplete="off"
-        placeholder="Type your answer..."
-    />
-    <button class="submit" type="submit" {disabled} aria-label="Submit answer">
-        <span class="symbol_a">arrow_upward</span>
-    </button>
+<form class={`${!showNext ? "input-wrapper" : "show input-wrapper"}`} onsubmit={handleSubmit}>
+    {#if !showNext}
+        <div class="time">{time}</div>
+        <input
+            class="input"
+            type="text"
+            bind:this={el}
+            bind:value={input}
+            {disabled}
+            autocomplete="off"
+            placeholder="Type your answer..."
+        />
+        <button class="submit" type="submit" {disabled} aria-label="Submit answer">
+            <span class="symbol_a">arrow_upward</span>
+        </button>
+    {:else}
+        <button class="next" onclick={onnext} bind:this={next}>
+            {isLast ? "Results" : "Next Prompt"}
+        </button>
+    {/if}
 </form>
 
 <style lang="scss">
@@ -69,6 +88,20 @@
         user-select: none;
     }
 
+    .next {
+        border-radius: calc(.85 * 7rem - 1rem);
+        width: 100%; height: 100%;
+        background-color: var(--link-color);
+        z-index: 3;
+        border: none;
+        cursor: pointer;
+
+        color: #fff;
+        font-size: 1.25rem;
+        text-align: center;
+        
+    }
+
     .submit {
         height: 45px;
         aspect-ratio: 1 / 1;
@@ -94,6 +127,7 @@
             background-color: var(--light-link-hover);
         }
     }
+    
 
     .input-wrapper {
         width: 100%;
@@ -113,6 +147,9 @@
         background-color: var(--outset-bg);
         padding: 1rem;
 
+        interpolate-size: allow-keywords;
+        will-change: width;
+
         &::before {
             content: "";
             position: absolute;
@@ -129,6 +166,12 @@
         @media (max-width: 768px) {
             align-self: center;
         }
+    }
+
+    
+    .show {
+        width: auto;
+        padding: .5rem;
     }
 
     .input {

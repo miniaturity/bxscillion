@@ -1456,7 +1456,7 @@ const DATA_QUESTION_SETS: DataQuestionSet[] = [
                     },
                     ["Massimi"]: {
                         raw: "Massimi",
-                        rarity: "schooler",
+                        rarity: "rare",
                         aliases: [],
                         antialiases: []
                     },
@@ -1844,6 +1844,54 @@ const DATA_QUESTION_SETS: DataQuestionSet[] = [
             {
                 prompt: "Name an area on campus (room numbers don't count)",
                 answers: {
+                    ["First Floor"]: {
+                        raw: "First Floor",
+                        rarity: "surface",
+                        aliases: ["1st floor"], 
+                        antialiases: []
+                    },
+                    ["Second Floor"]: {
+                        raw: "Second Floor",
+                        rarity: "surface",
+                        aliases: ["2nd floor"], 
+                        antialiases: []
+                    },
+                    ["Third Floor"]: {
+                        raw: "Third Floor",
+                        rarity: "surface",
+                        aliases: ["3rd floor"], 
+                        antialiases: []
+                    },
+                    ["Basement"]: {
+                        raw: "Basement",
+                        rarity: "surface",
+                        aliases: [], 
+                        antialiases: []
+                    },
+                    ["Janitor's Closet (All)"]: {
+                        raw: "Janitor's Closet (All)",
+                        rarity: "rare",
+                        aliases: ["Custodial Room", "Custodian's Closet"],
+                        antialiases: []
+                    },
+                    ["Electrical Room"]: {
+                        raw: "Electrical Room",
+                        rarity: "rare",
+                        aliases: ["Electrical"],
+                        antialiases: []
+                    },
+                    ["Boiler Room"]: {
+                        raw: "Boiler Room",
+                        rarity: "schooler",
+                        aliases: ["Plumbing Room", "Boiler"],
+                        antialiases: []
+                    },
+                    ["Rooftop"]: {
+                        raw: "Rooftop",
+                        rarity: "rare",
+                        aliases: ["Roof", "The Roof"],
+                        antialiases: [],
+                    },
                     ["Pool"]: {
                         raw: "Pool",
                         rarity: "clever",
@@ -2443,7 +2491,7 @@ const DATA_QUESTION_SETS: DataQuestionSet[] = [
                     ["Jewish Students' Union (JSU)"]: {
                         raw: "Jewish Students' Union (JSU)",
                         rarity: "rare",
-                        aliases: ["JSU"],
+                        aliases: ["JSU", "Jewish Club"],
                         antialiases: []
                     },
                     ["Jewelry Club"]: {
@@ -2658,7 +2706,7 @@ const DATA_QUESTION_SETS: DataQuestionSet[] = [
                     },
                     ["Slavic Culture Club"]: {
                         raw: "Slavic Culture Club",
-                        rarity: "deepcut",
+                        rarity: "krillion"  ,
                         aliases: ["Slavic Culture"],
                         antialiases: []
                     },
@@ -2718,7 +2766,7 @@ const DATA_QUESTION_SETS: DataQuestionSet[] = [
                     },
                     ["Vox Discipulorum"]: {
                         raw: "Vox Discipulorum",
-                        rarity: "krillion",
+                        rarity: "rare",
                         aliases: ["Vox"],
                         antialiases: [],
                         description: "Pretty hard to spell."
@@ -2877,7 +2925,7 @@ const DATA_QUESTION_SETS: DataQuestionSet[] = [
                         }
             },
             {
-                prompt: "Name a PSAL sport.",
+                prompt: "Name a PSAL sport that Bronx Science offers. (With gender)",
                 answers: {
                     "Badminton (Boys)": {
                         raw: "Badminton (Boys)",
@@ -2911,7 +2959,7 @@ const DATA_QUESTION_SETS: DataQuestionSet[] = [
                     },
                     "Fencing (Boys)": {
                         raw: "Fencing (Boys)",
-                        rarity: "rare",
+                        rarity: "schooler",
                         aliases: ["Boys Fencing", "Foil", "Epee", "Sabre", "Fencing"],
                         antialiases: ["Girls Fencing"],
                     },
@@ -3003,7 +3051,7 @@ const DATA_QUESTION_SETS: DataQuestionSet[] = [
                     },
                     "Fencing (Girls)": {
                         raw: "Fencing (Girls)",
-                        rarity: "deepcut",
+                        rarity: "schooler",
                         aliases: ["Girls Fencing", "W Fencing"],
                         antialiases: ["Boys Fencing"],
                     },
@@ -3242,6 +3290,12 @@ const DATA_QUESTION_SETS: DataQuestionSet[] = [
                         aliases: [],
                         antialiases: []
                     },
+                    ["Kitchen Staff"]: {
+                        raw: "Kitchen Staff",
+                        rarity: "schooler",
+                        aliases: ["Cafe", "Cafeteria Worker", "Cook", "Chef"],
+                        antialiases: []
+                    },
                     ["Special Education Teacher"]: {
                         raw: "Special Education Teacher",
                         rarity: "rare",
@@ -3389,6 +3443,126 @@ const DATA_QUESTION_SETS: DataQuestionSet[] = [
                     }
                 }
             }
+        ]
+    },
+    {
+        id: 1,
+        name: "Question Set 2",
+        questions: [
+            {
+                prompt: "Name a method of transportation used to get to Bronx Science.",
+                answers: {
+                    ["Subway (4)"]: {
+                        raw: "Subway (4)",
+                        rarity: "surface",
+                        aliases: ["Train", "Subway", "4", "Four Train", "4 Train"],
+                        antialiases: []
+                    },
+                    ["Subway (B/D)"]: {
+                        raw: "Subway (B/D)",
+                        rarity: "schooler",
+                        aliases: ["B", "B Train", "D", "D Train"],
+                        antialiases: []
+                    },
+                    ["Tamice"]: {
+                        raw: "Tamice",
+                        rarity: "surface",
+                        aliases: ["Private Bus"],
+                        antialiases: []
+                    },
+                    ["Citibike"]: {
+                        raw: "Citibike",
+                        rarity: "rare",
+                        aliases: ["City bike"],
+                        antialiases: []
+                    },
+                    ["Bike"]: {
+                        raw: "Bike",
+                        rarity: "rare",
+                        aliases: [],
+                        antialiases: ["E-Bike", "EBike"]
+                    },
+                    ["E-Bike"]: {
+                        raw: "E-Bike",
+                        rarity: "rare",
+                        aliases: [],
+                        antialiases: ["Bike"]
+                    },
+                    ["Skateboard"]: {
+                        raw: "Skateboard",
+                        rarity: "deepcut",
+                        aliases: ["Skating", "Skate"],
+                        antialiases: []
+                    },
+                    ["Scooter"]: {
+                        raw: "Scooter",
+                        rarity: "deepcut",
+                        aliases: [],
+                        antialiases: ["E-Scooter", "EScooter"]
+                    },
+                    ["E-Scooter"]: {
+                        raw: "E-Scooter",
+                        rarity: "deepcut",
+                        aliases: [],
+                        antialiases: ["Scooter"]
+                    },
+                    ["Citibus"]: {
+                        raw: "Citibus",
+                        rarity: "rare",
+                        aliases: [],
+                        antialiases: ["City bus", "Citybus"]
+                    },
+                    ["Bus (Bx10)"]: {
+                        raw: "Bus (Bx10)",
+                        rarity: "rare",
+                        aliases: ["Bx10", "Bus"],
+                        antialiases: []
+                    },
+                    ["Bus (Bx22)"]: {
+                        raw: "Bus (Bx22)",
+                        rarity: "rare",
+                        aliases: ["Bx22"],
+                        antialiases: []
+                    },
+                    ["Bus (Bx28)"]: {
+                        raw: "Bus (Bx28)",
+                        rarity: "rare",
+                        aliases: ["Bx28"],
+                        antialiases: []
+                    },
+                    ["Express Bus (BxM4A)"]: {
+                        raw: "Express Bus (BxM4A)",
+                        rarity: "krillion",
+                        aliases: ["BxM4A", "Express Bus"],
+                        antialiases: []
+                    },
+                    ["Car (Private)"]: {
+                        raw: "Car (Private)",
+                        rarity: "schooler",
+                        aliases: ["Car"],
+                        antialiases: []
+                    },
+                    ["Taxi"]: {
+                        raw: "Taxi",
+                        rarity: "rare",
+                        aliases: ["Uber", "Lyft"],
+                        antialiases: []
+                    },
+                    ["Carpool"]: {
+                        raw: "Carpool",
+                        rarity: "deepcut",
+                        aliases: ["Rideshare"],
+                        antialiases: ["Car"]
+                    },
+                    ["Walking"]: {
+                        raw: "Walking",
+                        rarity: "clever",
+                        aliases: ["Running", "Jogging"],
+                        antialiases: [],
+                        description: "yeah sure"
+                    }
+                }
+            },
         ]
     }
 ]

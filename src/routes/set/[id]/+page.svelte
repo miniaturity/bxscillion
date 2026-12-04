@@ -11,12 +11,14 @@
     import { QUESTION_SETS } from "#lib/game/questions.ts";
     import { portal, type SubmissionOut } from "#lib/game/types.ts";
     import Answer from "#lib/components/set/Answer.svelte";
+    import AnswerResult from "#lib/components/set/AnswerResult.svelte";
+    import Results from "#lib/components/set/Results.svelte";
+    import BeginOverlay from "#lib/components/set/BeginOverlay.svelte";
 
     const LEN = 140;
     const KRILLION = RARITY_VALUES["krillion"];
     const HEADER_EVERY = LEN / KRILLION;
     const ASSN_HEIGHT_REM = 3.75;
-    const ASSN_HEADER_HEIGHT_REM = 4.5;
 
     const START_DATE = new Date(2027, 5, 18);
     const dateFormat = new Intl.DateTimeFormat("en-US", {
@@ -42,15 +44,15 @@
     }
 
     const questionSet = QUESTION_SETS[Number(page.params.id)];
-    const gm = questionSet ? new GameManager(questionSet) : undefined;
+    const gm = questionSet ? new GameManager(questionSet, submit) : undefined;
 
     let int_score = $derived<number>(Math.round(gm?.shownScore.current ?? 0));
     let feedback = $state<SubmissionOut>();
 
     let margin_top = $derived(ASSN_HEIGHT_REM * gm!.shownScore.current + (int_score / HEADER_EVERY));
 
-    function submit() {
-        feedback = gm?.trySubmit();
+    function submit(out?: SubmissionOut) {
+        feedback = out ?? gm?.trySubmit();
     }
 
     $effect(() => {
@@ -60,16 +62,16 @@
 
     onDestroy(() => gm?.destroy());
 
-    let roundText = $derived.by(() => {
-        const r = gm?.lastResult;
-        if (gm?.state !== "waiting" || !r) return "";
-        return r.timedOut ? "Time's up!" : `${r.answer?.raw} · ${r.answer?.rarity} · +${r.points}`;
-    });
+    let settled = $derived(
+        gm?.state === "waiting" &&
+        (!gm.finalAnswer || Math.abs(gm.shownScore.current - gm.score) < 0.05)
+    );
 </script>
 
 <div class="page" style={
-`--display: ${gm?.finalAnswer ? ["deepcut", "krillion"].includes(gm.finalAnswer.rarity) ? "block" : "none" : "none"};
---co: ${gm?.finalAnswer ? RARITY_COLORS[gm.finalAnswer.rarity] : "transparent"}
+`--display: ${gm?.finalAnswer ? ["deepcut", "krillion", "clever"].includes(gm.finalAnswer.rarity) ? "block" : "none" : "none"};
+--co: ${gm?.finalAnswer ? RARITY_COLORS[gm.finalAnswer.rarity] : "transparent"};
+--mbm: ${gm?.finalAnswer?.rarity == "clever" ? "exclusion" : "hard-light"}
 `}>
     <div class="p-wrapper">
     <main class="p-content">
@@ -93,34 +95,41 @@
             <Hud score={Math.round(gm.shownScore.current)} />
 
             {#if gm.state === "start"}
-                <div class="overlay">
-                    
-                    <h2>
-                        <span class="o-name">{gm.questionSet?.name}</span>
-                    </h2>
-                    <p>{gm.total} question{gm.total === 1 ? "" : "s"} · {GameManager.TIME_S}s each</p>
-                    <button class="big-button" onclick={() => gm.start()}>Start</button>
-                </div>
+                <BeginOverlay 
+                    start={() => gm.start()}
+                />
             {:else if gm.state === "done"}
-                <div class="overlay">
-                    <h2>Finished!</h2>
-                    <p>Final score: {gm.score}</p>
-                    <button class="big-button" onclick={() => gm.start()}>Play again</button>
-                </div>
+                <Results 
+                    history={gm.history}
+                    score={gm.score}
+                />
             {:else if gm.question && gm.state != "waiting"}
                 <Question
                     question={gm.question.prompt}
                     index={gm.questionIndex}
                     len={gm.total}
                 />
-            {:else if gm.question && gm.state == "waiting" && gm.finalAnswer}
+            {:else if gm.question && gm.state == "waiting" && gm.finalAnswer && !settled}
                 {@const fa = gm.finalAnswer}
                 <Answer 
                     answer={fa.raw}
                     rarity={fa.rarity}
                     score={gm.shownScore.current}
+                    target={gm.score}
+                    remPerPoint={ASSN_HEIGHT_REM + 1 / HEADER_EVERY}
                 />
+            
+            {:else if settled && gm.lastResult}
+
+            
+                <AnswerResult
+                    result={gm.lastResult}
+                />
+            
+
             {/if}
+
+            
         {/if}
 
         <div class="center">
@@ -145,14 +154,12 @@
             </div>
 
             {#if gm && (gm.state === "answering" || gm.state === "waiting")}
+            {#if gm.state === "answering" && feedback?.message}
                 <div class="feedback">
-                    {#if roundText}
-                        {roundText}
-                    {:else if feedback?.message}
-                        <strong>{feedback.message}</strong>
-                        {#if feedback.caption}<div>{feedback.caption}</div>{/if}
-                    {/if}
+                    <strong>{feedback.message}</strong>
+                    {#if feedback.caption}<div>{feedback.caption}</div>{/if}
                 </div>
+            {/if}
 
                 <div class="tools" use:portal>
                     <Input
@@ -160,6 +167,11 @@
                         time={gm.timer}
                         disabled={gm.state !== "answering"}
                         onsubmit={submit}
+
+                        showNext={gm.lastResult && settled}
+                        result={gm.lastResult}
+                        isLast={gm.questionIndex + 1 >= gm.total}
+                        onnext={() => gm.next()}
                     />
                 </div>
             {/if}
@@ -200,65 +212,11 @@
             --trans: color-mix(in srgb, var(--co) var(--progress), transparent);
 
             background: linear-gradient(180deg,var(--trans) 0%, rgba(255, 0, 0, 0) 50%, var(--trans) 100%), linear-gradient(90deg,var(--trans) 0%, rgba(255, 0, 0, 0) 50%, var(--trans) 100%);
-            mix-blend-mode: hard-light;
+            mix-blend-mode: var(--mbm);
             
         }   
     }
 
-     .overlay {
-        position: fixed;
-        inset: 0;
-        z-index: 98;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        gap: .75rem;
-
-        font-family: "GoogleSans";
-        color: var(--font-color);
-        background: rgba(248, 250, 253, .2);
-        backdrop-filter: blur(6px);
-
-        & h2 {
-            position: relative;
-            z-index: inherit;
-            display: flex;
-
-            &::before {
-                content: "";
-                position: absolute;
-                width: 100%; height: 100%;
-
-                top: 10%;
-                opacity: 0.7;
-                filter: blur(20px);
-                background: conic-gradient(from var(--rotation), #f45f5f, #589cfc, #f6d02a, #aafbc0, #d070f0);
-                animation: rotate 5s linear infinite;
-                z-index: -1;
-            }
-        }
-    }
-
-    .o-name {
-        padding: 1rem;
-        border-radius: 2rem;
-        background-color: var(--outset-bg);
-        
-    }
-
-    .big-button {
-        font-family: "GoogleSans";
-        font-size: 1.25rem;
-        color: #fff;
-        background-color: var(--link-color);
-        border: none;
-        border-radius: 2rem;
-        padding: .75rem 2rem;
-        cursor: pointer;
-
-        &:hover { background-color: var(--link-hover); }
-    }
 
     .feedback {
         position: fixed;
