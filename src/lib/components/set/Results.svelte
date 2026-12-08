@@ -4,6 +4,7 @@
     import { onMount } from "svelte";
 
     import { Spring } from "svelte/motion";
+    import ResultAnswer from "./ResultAnswer.svelte";
 
     let {
         score,
@@ -39,14 +40,42 @@
         return sign * y;
     }
 
+    function temperature(min: number, max: number, value: number): string {
+        const maxR = 123, maxG = 247, maxB = 119;
+        const minR = 255, minG = 139, minB = 148;
+
+        if (min === max) {
+            return '#a8e6cf'; 
+        }
+
+        const clampedValue = Math.max(min, Math.min(max, value));
+
+        const ratio = (clampedValue - min) / (max - min);
+
+        const r = Math.round(minR + ratio * (maxR - minR));
+        const g = Math.round(minG + ratio * (maxG - minG));
+        const b = Math.round(minB + ratio * (maxB - minB));
+
+        const toHex = (c: number) => c.toString(16).padStart(2, '0');
+
+        return `#${toHex(r)}${toHex(g)}${toHex(b)}`;
+    }
     let max_score = $derived(history.length * RARITY_VALUES["krillion"])
     
-    let percentile = $derived((distribution(score, max_score) * 100).toFixed(0));
+    let distr = $derived(distribution(score, max_score));
+    let percentile = $derived.by(() => {
+        const pct = distr * 100;
+        return pct > 99 ? Number(pct.toFixed(2)) : Math.round(pct);
+    });
 
     let shownScore = Spring.of(() => 0, {
         stiffness: 0.005,
         damping: 0.25
     });
+
+    let temp = $derived(temperature(0, max_score, shownScore.current));
+
+    let answerRegistry: Record<number, boolean> = $state({});
 
     onMount(() => {
         shownScore.target = score;
@@ -54,28 +83,77 @@
 
     $effect(() => {
         shownScore.target = score;
+
+        for (let i = 0; i < history.length; i++) {
+            if (answerRegistry[i] === undefined) {
+                answerRegistry[i] = false;
+            }
+        }
     });
+    function open(idx: number): void {
+        answerRegistry[idx] = !answerRegistry[idx];
+    }
 </script>
 
 
 <div class="game-results">
-    
-    <div class="gr-top">
-        <div class="gr-left">
-            <div class="gr-icon">
-                <span class="symbol">insert_chart</span>
-            </div>
 
-            <div class="gr-title">
-                Results
+    <div class="gr-data">
+        
+        <div class="gr-top">
+            <div class="gr-left">
+                <div class="gr-icon">
+                    <span class="symbol">insert_chart</span>
+                </div>
+
+                <div class="gr-title">
+                    Results
+                </div>
             </div>
         </div>
+
+        <div 
+            class="gr-content"
+            style={`--temp: ${temp};`}
+        >
+            <div class="percentile">Better than <strong>{Math.min(percentile, 99.99)}%</strong> of players!</div>
+            <div class="score">
+                <span class="plr-score">{shownScore.current.toFixed(0)}/{max_score}</span>
+            </div>
+            <div class="percentile">
+                You got to <strong>Unit {Math.round(7 - score / RARITY_VALUES["krillion"])}</strong>, completing <strong>{score}</strong> missing assignments!
+            </div>
+        </div>
+
     </div>
 
-    <div class="gr-content">
-        <div class="percentile">Better than <strong>{percentile}%</strong> of players!</div>
-        <div class="score">
-            <span class="plr-score">{shownScore.current.toFixed(0)}</span>/{max_score}
+    <div class="gr-answers">
+        <div class="gr-top">
+            <div class="gr-left">
+                <div class="gr-icon">
+                    <span class="symbol">quiz</span>
+                </div>
+
+                <div class="gr-title">
+                    Answers
+                </div>
+            </div>
+        </div>
+
+        <div class="gr-content">
+            <div class="answer-list">
+                {#each history as item, i}
+                    {@const answer = item.answer}
+                    {@const isOpen = answerRegistry[i]}
+                    <ResultAnswer 
+                        {answer} 
+                        {open} 
+                        {isOpen} 
+                        {i} 
+                        allAnswers={history[i].allAnswers}    
+                    />
+                {/each}
+            </div>
         </div>
     </div>
 </div>
@@ -88,12 +166,35 @@
         transform: translateX(-50%) translateY(-50%);
         z-index: 7;
 
-        width: 28rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .answer-list {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .gr-data { width: 28rem; }
+    .gr-answers { 
+        margin-bottom: -5rem;
+        width: 35rem; 
+        max-height: 20rem; 
+        overflow-y: auto; 
+        -ms-overflow-style: none;
+        scrollbar-width: none; 
+    }
+
+    .gr-data, .gr-answers {
         max-width: calc(100vw - 2rem);
         padding: 1rem 1.25rem;
 
         display: flex;
         flex-direction: column;
+        
         gap: .5rem;
 
         font-family: "GoogleSans";
@@ -115,6 +216,36 @@
         }
     }
     
+    .gr-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+    }
+
+    .percentile {
+        width: 100%;
+        text-align: center;
+        margin: .5rem 0;
+        
+    }
+
+    .plr-score {
+        background: linear-gradient(
+            90deg,
+            var(--temp-line),
+            var(--shift-1),
+            var(--temp-line)
+        );
+
+        background-size: 300% auto;
+
+        color: transparent;
+        background-clip: text;
+        -webkit-background-clip: text;
+
+        animation: textGradientShift 4s linear infinite;
+    }
 
     .gr-left {
         font-family: "GoogleSans";
@@ -150,6 +281,24 @@
         .symbol {
             color: var(--link-fill);
         }
+    }
+
+    .score {
+        --temp-line: hsl(from var(--temp) h calc(s) calc(l * 0.6));
+        --shift-1: oklch(from var(--temp-line) calc(l + 0.1) c h);
+
+        color: var(--temp-line);
+        border: 2px solid var(--temp-line);
+        background-color: var(--temp);
+        width: 7rem;
+
+        display: flex;
+        justify-content: center;
+        padding: .5rem;
+        font-size: 2rem;
+        font-family: "GoogleSans";
+        border-radius: var(--std-br);
+        margin: .5rem 0;
     }
 
 </style>

@@ -70,7 +70,7 @@
 
 <div class="page" style={
 `--display: ${gm?.finalAnswer ? ["deepcut", "krillion", "clever"].includes(gm.finalAnswer.rarity) ? "block" : "none" : "none"};
---co: ${gm?.finalAnswer ? RARITY_COLORS[gm.finalAnswer.rarity] : "transparent"};
+--co: ${gm?.finalAnswer && !settled ? RARITY_COLORS[gm.finalAnswer.rarity] : "transparent"};
 --mbm: ${gm?.finalAnswer?.rarity == "clever" ? "exclusion" : "hard-light"}
 `}>
     <div class="p-wrapper">
@@ -98,12 +98,7 @@
                 <BeginOverlay 
                     start={() => gm.start()}
                 />
-            {:else if gm.state === "done"}
-                <Results 
-                    history={gm.history}
-                    score={gm.score}
-                />
-            {:else if gm.question && gm.state != "waiting"}
+            {:else if gm.question && !["waiting", "done"].includes(gm.state)}
                 <Question
                     question={gm.question.prompt}
                     index={gm.questionIndex}
@@ -134,6 +129,13 @@
 
         <div class="center">
 
+            {#if gm && gm.state === "done"}
+                <Results 
+                    history={gm.history}
+                    score={gm.score}
+                />
+            {/if}
+
             <div class="assignment-list" style={`--i: ${margin_top}`}>
                 
                 {#each { length: LEN } as _, i}
@@ -154,6 +156,7 @@
             </div>
 
             {#if gm && (gm.state === "answering" || gm.state === "waiting")}
+            
             {#if gm.state === "answering" && feedback?.message}
                 <div class="feedback">
                     <strong>{feedback.message}</strong>
@@ -201,7 +204,7 @@
 
         &::before {
             content: "";
-            position: absolute;
+            position: absolute;     
             display: var(--display, none);
             top: 0; left: 0;
             width: 100%; height: 100%;
@@ -273,6 +276,7 @@
     .center {
         width: 100%;
         display: flex;
+        position: relative;
         align-items: center;
         justify-content: center;
     }
@@ -343,4 +347,4 @@
         }
         
     }
-</style>    
+</style>

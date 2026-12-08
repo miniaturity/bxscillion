@@ -36,6 +36,8 @@ export class GameManager {
     private tickHandle?: ReturnType<typeof setInterval>;
     private waitHandle?: ReturnType<typeof setTimeout>;
 
+    private allAnswers = $derived<Answer[]>(Array.from(this.question?.answers.values() ?? []));
+
     constructor(qs: QuestionSet, submit: (out?: SubmissionOut) => void) {
         this.callback_submit = submit;
         this.questionSet = qs;
@@ -76,8 +78,8 @@ export class GameManager {
             const result = this.trySubmit(true);
             this.callback_submit?.(result);
 
-            if (result.status !== "ok") {
-                this.finishRound({ points: 0, timedOut: true });
+            if (result.status !== "ok" && this.question) {
+                this.finishRound({ points: 0, timedOut: true, allAnswers: this.allAnswers });
             }
         }
         
@@ -237,7 +239,7 @@ export class GameManager {
         this.finalAnswer = answer;
         this.score += points;
         this.lastInput = undefined;
-        this.finishRound({ answer, points, timedOut: false });
+        this.finishRound({ answer, points, timedOut: false, allAnswers: this.allAnswers  });
 
         return { status: "ok", message: `+${points}`, caption: answer.rarity, score };
     }

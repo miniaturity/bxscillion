@@ -3534,7 +3534,8 @@ const DATA_QUESTION_SETS: DataQuestionSet[] = [
                         raw: "Express Bus (BxM4A)",
                         rarity: "krillion",
                         aliases: ["BxM4A", "Express Bus"],
-                        antialiases: []
+                        antialiases: [],
+                        description: "Test test test test test Test test test test test"
                     },
                     ["Car (Private)"]: {
                         raw: "Car (Private)",

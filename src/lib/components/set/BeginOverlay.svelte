@@ -1,9 +1,18 @@
 <script lang="ts">
+    import { onMount } from "svelte";
+
     let {
         start
     }: {
         start: () => void;
     } = $props();
+
+    let btn = $state<HTMLButtonElement>();
+
+    onMount(() => {
+        btn?.focus();
+    });
+
 </script>
 
 <div class="begin-overlay">
@@ -23,12 +32,12 @@
     <div class="bo-content">
         <div class="c-text">
             <div style="font-size: 1.25rem; margin-bottom: .5rem;">7 questions, 25 seconds to submit each answer.</div>
-            Rarer answers are worth more points.
+            Rarer answers are worth more points!
         </div>
 
 
         <div class="button-dock">
-            <button onclick={start} class="start">
+            <button bind:this={btn} onclick={start} class="start">
                 Start
             </button>
         </div>

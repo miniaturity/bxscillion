@@ -1,5 +1,6 @@
 export interface RoundResult {
     answer?: Answer;
+    allAnswers: Answer[];
     points: number;
     timedOut: boolean;
 }
