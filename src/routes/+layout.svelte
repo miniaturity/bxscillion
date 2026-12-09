@@ -75,7 +75,6 @@
 	:global(body) {
 		background-color: var(--page-bg);
 		margin: 0;
-		overflow: hidden;
 	}
 
 	:global(._c_title) {
