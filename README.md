@@ -1,56 +1,18 @@
-# sv
+<a name="top"></a>
+## bxscillion
+> https://bxscillion.rayhan.nyc
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+this is the repository for my game, **bxscillion**!
 
-## Creating a project
+it's basically a knock-off krillion based around my school, the bronx high school of science (NYC). each question is specific to my school, so you might not understand some of these! 
 
-If you're seeing this, you've probably already done this step. Congrats!
+if you don't know what krillion is, (https://krillion.io), it's basically a trivia game where rarer/more niche answers get higher points.
 
-```sh
-# create a new project
-npx sv create my-app
-```
+i themed the entire website around google classroom, since that's what my school uses. each point is an assignment, and the rarer the answer, the more assignments your complete (higher points)! 
 
-To recreate this project with the same configuration:
+answers are local, so you can cheat all you want... but that's no fun
 
-```sh
-# recreate this project
-npx sv@1.7.0 create --template minimal --types ts --install npm ./
-```
+> *built in svelte 5/ts/scss
+<br /> deployed on cloudflare workers*
 
-## Adding features
-
-Add features to your project with `sv add`:
-
-```sh
-npx sv add
-```
-
-For example, to add Tailwind CSS:
-
-```sh
-npx sv add tailwindcss
-```
-
-## Developing
-
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
-
-```sh
-npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
-```
-
-## Building
-
-To create a production version of your app:
-
-```sh
-npm run build
-```
-
-You can preview the production build with `npm run preview`.
-
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+chrome/mobile chrome compatible; other browsers may not have the best experience!
