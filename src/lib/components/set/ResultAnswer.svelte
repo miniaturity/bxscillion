@@ -8,12 +8,14 @@
         i,
         answer,
         allAnswers,
+        question,
     }: {
         open: (idx: number) => void;
         isOpen: boolean;
         i: number;
         answer?: Answer;
         allAnswers: Answer[];
+        question: string;
     } = $props();
 
     let rar = $derived(answer?.rarity);
@@ -71,7 +73,10 @@
             <div class="ra-icon">
                 <span class="symbol">{rar ? RARITY_ICONS[rar] : "close"}</span>
             </div>
-            <span class="title-answer">{`"${answer?.raw ?? "No Answer"}"`}</span>
+            <div class="qna">
+                <span class="title-q">{question}</span>
+                <span class="title-answer">{`"${answer?.raw ?? "No Answer"}"`}</span>
+            </div>
         </div>
 
         <div class="ra-dock">
@@ -164,6 +169,12 @@
         display: flex;
         flex-direction: row;
         gap: .5rem;
+    }
+
+    .qna {
+        display: flex;
+        flex-direction: column;
+        gap: .25rem;
     }
 
     #search-bar {
@@ -335,6 +346,13 @@
         flex-direction: row;
         gap: .5rem;
         align-items: center;
+    }
+
+    .title-q {
+        color: var(--std-bc);
+        font-size: .8rem;
+        padding-right: 1rem;
+        padding-left: .25rem;
     }
 
     .title-answer {

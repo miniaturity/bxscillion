@@ -19,7 +19,8 @@ export class GameManager {
     public input = $state<string>("");
     public lastInput = $state<{ answer: string, score: number }>();
     public state = $state<GameState>("start");
-    public timer = $state<number>(GameManager.TIME_S);
+    public timer_ms = $state<number>(GameManager.TIME_S * 1000);
+    public timer = $derived<number>(Math.floor(this.timer_ms / 1000));
     public lastResult = $state.raw<RoundResult>();
     public history = $state.raw<RoundResult[]>([]);
     public awaitingPressNext = $state<boolean>(false);
@@ -72,14 +73,20 @@ export class GameManager {
     }
 
     private tick() {
-        const remaining = Math.ceil((this.deadline - Date.now()) / 1000);
-        this.timer = Math.max(0, remaining);
+        const remaining = this.deadline - Date.now();
+        this.timer_ms = Math.max(0, remaining);
+        
         if (remaining <= 0) {
             const result = this.trySubmit(true);
             this.callback_submit?.(result);
 
             if (result.status !== "ok" && this.question) {
-                this.finishRound({ points: 0, timedOut: true, allAnswers: this.allAnswers });
+                this.finishRound({ 
+                    points: 0, 
+                    timedOut: true, 
+                    allAnswers: this.allAnswers,
+                    question: this.question.prompt
+                });
             }
         }
         
@@ -236,10 +243,18 @@ export class GameManager {
     private onValidAnswer(answer: Answer, score: number = 0): SubmissionOut {
         const points = RARITY_VALUES[answer.rarity];
 
+        if (!this.question) return { status: "bad", message: "Question does not exist?!", score };
+
         this.finalAnswer = answer;
         this.score += points;
         this.lastInput = undefined;
-        this.finishRound({ answer, points, timedOut: false, allAnswers: this.allAnswers  });
+        this.finishRound({ 
+            answer, 
+            points, 
+            timedOut: false, 
+            allAnswers: this.allAnswers,
+            question: this.question.prompt
+        });
 
         return { status: "ok", message: `+${points}`, caption: answer.rarity, score };
     }

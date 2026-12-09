@@ -145,12 +145,15 @@
                 {#each history as item, i}
                     {@const answer = item.answer}
                     {@const isOpen = answerRegistry[i]}
+                    {@const allAnswers = item.allAnswers}
+                    {@const question = item.question}
                     <ResultAnswer 
                         {answer} 
                         {open} 
                         {isOpen} 
                         {i} 
-                        allAnswers={history[i].allAnswers}    
+                        {allAnswers}   
+                        {question}
                     />
                 {/each}
             </div>

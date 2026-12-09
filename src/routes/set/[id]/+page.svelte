@@ -155,19 +155,19 @@
                 {/each}
             </div>
 
-            {#if gm && (gm.state === "answering" || gm.state === "waiting")}
-            
-            {#if gm.state === "answering" && feedback?.message}
-                <div class="feedback">
-                    <strong>{feedback.message}</strong>
-                    {#if feedback.caption}<div>{feedback.caption}</div>{/if}
-                </div>
-            {/if}
+            {#if gm && (gm.state === "answering" || (gm.state === "waiting" && settled))}
+                
+                {#if gm.state === "answering" && feedback?.message}
+                    <div class="feedback">
+                        <strong>{feedback.message}</strong>
+                        {#if feedback.caption}<div>{feedback.caption}</div>{/if}
+                    </div>
+                {/if}
 
                 <div class="tools" use:portal>
                     <Input
                         bind:input={gm.input}
-                        time={gm.timer}
+                        time_ms={gm.timer_ms}
                         disabled={gm.state !== "answering"}
                         onsubmit={submit}
 
@@ -230,6 +230,9 @@
         text-align: center;
         font-family: "GoogleSans";
         color: var(--font-color);
+        background-color: var(--page-bg);
+        padding: 1rem;
+        border-radius: var(--std-br);
     }
 
     .assignment-list {

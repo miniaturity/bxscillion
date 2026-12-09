@@ -3,6 +3,7 @@ export interface RoundResult {
     allAnswers: Answer[];
     points: number;
     timedOut: boolean;
+    question: string;
 }
 
 export interface PoolEntry {

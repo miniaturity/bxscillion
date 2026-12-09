@@ -1,9 +1,12 @@
 <script lang="ts">
+    import { GameManager } from "#lib/game/gamemanager.svelte.ts";
     import type { RoundResult } from "#lib/game/types.ts";
+    import { Tween } from "svelte/motion";
+    import { cubicOut } from "svelte/easing";
 
     let {
         input = $bindable(),
-        time,
+        time_ms,
         isLast,
         onnext,
         showNext,
@@ -12,7 +15,7 @@
         result,
     }: {
         input: string;
-        time: number;
+        time_ms: number;
         isLast: boolean;
         onnext: () => void;
         showNext?: boolean;
@@ -21,8 +24,12 @@
         result?: RoundResult;
     } = $props();
 
+    const warn_cutoff_ms = 6000;
+
     let el = $state<HTMLInputElement>();
     let next = $state<HTMLButtonElement>();
+
+    let shouldWarn = $derived(time_ms < warn_cutoff_ms);
 
     function handleSubmit(e: SubmitEvent) {
         e.preventDefault();
@@ -34,11 +41,31 @@
 
         if (showNext) next?.focus();
     });
+
+    const progressTween = new Tween(100, {
+        duration: 120,
+    });
+
+    $effect(() => {
+        const totalMs = GameManager.TIME_S * 1000;
+        const target = totalMs > 0
+            ? Math.max(0, Math.min(100, (time_ms / totalMs) * 100))
+            : 0;
+        progressTween.set(target);
+    });
 </script>
 
 <form class={`${!showNext ? "input-wrapper" : "show input-wrapper"}`} onsubmit={handleSubmit}>
     {#if !showNext}
-        <div class="time">{time}</div>
+        <div
+            class={`time ${shouldWarn ? "warn" : ""}`}
+            style={`
+                --progress: ${progressTween.current}%;
+                --color: ${shouldWarn ? "#ef4444" : "var(--link-color)"};
+            `}
+        >
+            {Math.max(0, Math.floor(time_ms / 1000))}
+        </div>
         <input
             class="input"
             type="text"
@@ -66,6 +93,7 @@
         initial-value: 0deg;
     }
 
+
     @keyframes rotate {
         to {
             --rotation: 360deg;
@@ -73,12 +101,13 @@
     }
 
     .time {
+        position: relative;
+        --thickness: 0.25rem;
         height: 45px;
         aspect-ratio: 1 / 1;
-        border-radius: 100%;
+        border-radius: 50%;
 
         z-index: 3;
-        background-color: var(--link-color);
         display: flex;
         align-items: center;
         justify-content: center;
@@ -86,6 +115,45 @@
         font-family: "GoogleSans";
         color: #fff;
         user-select: none;
+
+        background:
+            radial-gradient(
+                closest-side,
+                var(--color) calc(100% - var(--thickness)),
+                transparent calc(100% - var(--thickness))
+            ),
+            conic-gradient(
+                var(--color) var(--progress),
+                color-mix(in srgb, var(--color) 20%, transparent) 0
+            );
+
+
+    }
+
+    .warn {
+        &::before {
+            content: "";
+            position: absolute;
+            z-index: -2;
+            width: 150%;
+            height: 150%;
+            top: 0; left: 0;
+            filter: blur(20px);
+            transform: translateX(-17.5%) translateY(-17.5%);
+            background: conic-gradient(from var(--rotation), red);
+            animation: rotate 2s infinite linear, flash .5s infinite ease-in-out;
+            mix-blend-mode: lighten;
+        }
+    }
+
+    @keyframes flash {
+        0% {
+            opacity: .5;
+        } 50% {
+            opacity: 0.25;
+        } 100% {
+            opacity: .5;
+        }
     }
 
     .next {
