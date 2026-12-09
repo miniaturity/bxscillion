@@ -16,3 +16,11 @@ answers are local, so you can cheat all you want... but that's no fun
 <br /> deployed on cloudflare workers*
 
 chrome/mobile chrome compatible; other browsers may not have the best experience!
+
+### AI USAGE
+
+minimal AI used! only used for small debugging in the following commit(s) (last updated 12/9/26):
+
+* **(commit 6e70c95):** *fix: auto-focus and answer feedback breaking as a result of use:portal on input el*
+    * usage: debugged the $effect() statement at (src/lib/components/set/Input.svelte, lines 39-51)
+    * reason: used a portal function (move an element to the document root) to make styling easier, causing the feedback element to disappear. I didn't know that using a portal function would affect the entire #if block statement, and I would have never figured that out (due to the specificity of the problem, and the fact that using portals is bad practice)
