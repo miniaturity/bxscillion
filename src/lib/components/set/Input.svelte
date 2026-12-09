@@ -37,11 +37,18 @@
     }
 
     $effect(() => {
-        if (!disabled) el?.focus();
+        const input = el;
+        const nextBtn = next;
+        const canType = !disabled;
+        const wantsNext = showNext;
 
-        if (showNext) next?.focus();
+        const id = setTimeout(() => {
+            if (canType) input?.focus();
+            if (wantsNext) nextBtn?.focus();
+        }, 0);
+
+        return () => clearTimeout(id);
     });
-
     const progressTween = new Tween(100, {
         duration: 120,
     });
@@ -79,7 +86,7 @@
             <span class="symbol_a">arrow_upward</span>
         </button>
     {:else}
-        <button class="next" onclick={onnext} bind:this={next}>
+        <button class="next" onclick={onnext} bind:this={next} type="button">
             {isLast ? "Results" : "Next Prompt"}
         </button>
     {/if}

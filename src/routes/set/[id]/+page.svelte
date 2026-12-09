@@ -157,14 +157,14 @@
 
             {#if gm && (gm.state === "answering" || (gm.state === "waiting" && settled))}
                 
-                {#if gm.state === "answering" && feedback?.message}
-                    <div class="feedback">
-                        <strong>{feedback.message}</strong>
-                        {#if feedback.caption}<div>{feedback.caption}</div>{/if}
-                    </div>
-                {/if}
-
                 <div class="tools" use:portal>
+                    {#if gm.state === "answering" && feedback?.message}
+                        <div class="feedback">
+                            <strong>{feedback.message}</strong>
+                            {#if feedback.caption}<div>{feedback.caption}</div>{/if}
+                        </div>
+                    {/if}
+
                     <Input
                         bind:input={gm.input}
                         time_ms={gm.timer_ms}

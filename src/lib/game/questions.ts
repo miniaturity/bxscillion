@@ -2202,7 +2202,7 @@ const DATA_QUESTION_SETS: DataQuestionSet[] = [
                     },
                     ["Astronomy Club"]: {
                         raw: "Astronomy Club",
-                        rarity: "rare",
+                        rarity: "schooler",
                         aliases: ["Astronomy"],
                         antialiases: []
                     },
@@ -2214,13 +2214,13 @@ const DATA_QUESTION_SETS: DataQuestionSet[] = [
                     },
                     ["Beatbox Acapella Rapping Singing Club (BARS)"]: {
                         raw: "Beatbox Acapella Rapping Singing Club (BARS)",
-                        rarity: "deepcut",
+                        rarity: "schooler",
                         aliases: ["BARS"],
                         antialiases: []
                     },
                     ["Bioethics"]: {
                         raw: "Bioethics",
-                        rarity: "deepcut",
+                        rarity: "rare",
                         aliases: ["Bioethics Club"],
                         antialiases: []
                     },
@@ -2334,7 +2334,7 @@ const DATA_QUESTION_SETS: DataQuestionSet[] = [
                     },
                     ["Digital Music Production Club (DMPC)"]: {
                         raw: "Digital Music Production Club (DMPC)",
-                        rarity: "rare",
+                        rarity: "krillion",
                         aliases: ["DMPC"],
                         antialiases: []
                     },
@@ -2706,7 +2706,7 @@ const DATA_QUESTION_SETS: DataQuestionSet[] = [
                     },
                     ["Slavic Culture Club"]: {
                         raw: "Slavic Culture Club",
-                        rarity: "krillion"  ,
+                        rarity: "deepcut"  ,
                         aliases: ["Slavic Culture"],
                         antialiases: []
                     },
@@ -2769,7 +2769,6 @@ const DATA_QUESTION_SETS: DataQuestionSet[] = [
                         rarity: "rare",
                         aliases: ["Vox"],
                         antialiases: [],
-                        description: "Pretty hard to spell."
                     },
                     ["Wilderness Club"]: {
                         raw: "Wilderness Club",
@@ -2798,131 +2797,531 @@ const DATA_QUESTION_SETS: DataQuestionSet[] = [
                 }
             },
             {
-                prompt: "Name a celebrity or popular alum. (like Zohran K. Mamdani)",
+                prompt: "Name a hall of fame alum.",
                 answers: {
-                            ["Jon Favreau"]: {
-                                raw: "Jon Favreau",
-                                rarity: "deepcut",
-                                aliases: ["Favreau"],
-                                antialiases: []
-                            },
-                            ["Neil deGrasse Tyson"]: {
-                                raw: "Neil deGrasse Tyson",
-                                rarity: "surface",
-                                aliases: ["Neil", "Neil Tyson", "Tyson", "NDT", "Baojun"],
-                                antialiases: []
-                            },
-                            ["Jon Cryer"]: {
-                                raw: "Jon Cryer",
-                                rarity: "deepcut",
-                                aliases: ["Cryer"],
-                                antialiases: []
-                            },
-                            ["Dominic Chianese"]: {
-                                raw: "Dominic Chianese",
-                                rarity: "rare",
-                                aliases: ["Chianese", "Junior Soprano"],
-                                antialiases: []
-                            },
-                            ["Maggie Siff"]: {
-                                raw: "Maggie Siff",
-                                rarity: "deepcut",
-                                aliases: ["Siff"],
-                                antialiases: []
-                            },
-                            ["Min Jin Lee"]: {
-                                raw: "Min Jin Lee",
-                                rarity: "schooler",
-                                aliases: ["Lee"],
-                                antialiases: []
-                            },
-                            ["Lisa Su"]: {
-                                raw: "Lisa Su",
-                                rarity: "rare",
-                                aliases: ["Dr. Lisa Su", "Su"],
-                                antialiases: []
-                            },
-                            ["David Karp"]: {
-                                raw: "David Karp",
-                                rarity: "deepcut",
-                                aliases: ["Karp"],
-                                antialiases: []
-                            },
-                            ["Michael Kay"]: {
-                                raw: "Michael Kay",
-                                rarity: "rare",
-                                aliases: ["Kay"],
-                                antialiases: []
-                            },
-                            ["Christopher Reid"]: {
-                                raw: "Christopher Reid",
-                                rarity: "rare",
-                                aliases: ["Kid", "Kid 'n Play"],
-                                antialiases: ["Reid"]
-                            },
-                            ["Daphne Maxwell Reid"]: {
-                                raw: "Daphne Maxwell Reid",
-                                rarity: "rare",
-                                aliases: ["Daphne Reid", "Aunt Viv"],
-                                antialiases: ["Reid"]
-                            },
-                            ["Boaz Yakin"]: {
-                                raw: "Boaz Yakin",
-                                rarity: "krillion",
-                                aliases: ["Yakin"],
-                                antialiases: [],
-                                description: "(Class of '83) Notable behind-the-scenes filmmaker - Co-Directed \"Now You See Me\", Directed block-buster \"Remember The Titans\""
-                            },
-                            ["Mark Boal"]: {
-                                raw: "Mark Boal",
-                                rarity: "rare",
-                                aliases: ["Boal"],
-                                antialiases: []
-                            },
-                            ["Richard Price"]: {
-                                raw: "Richard Price",
-                                rarity: "rare",
-                                aliases: ["Price"],
-                                antialiases: []
-                            },
-                            ["Mickey Drexler"]: {
-                                raw: "Mickey Drexler",
-                                rarity: "rare",
-                                aliases: ["Millard Drexler", "Drexler"],
-                                antialiases: []
-                            },
-                            ["Ronald Lauder"]: {
-                                raw: "Ronald Lauder",
-                                rarity: "rare",
-                                aliases: ["Lauder"],
-                                antialiases: []
-                            },
-                            ["Bobby Darin"]: {
-                                raw: "Bobby Darin",
-                                rarity: "rare",
-                                aliases: ["Darin"],
-                                antialiases: []
-                            },
-                            ["E. L. Doctorow"]: {
-                                raw: "E. L. Doctorow",
-                                rarity: "rare",
-                                aliases: ["E.L. Doctorow", "Doctorow"],
-                                antialiases: []
-                            },
-                            ["Zohran K. Mamdani"]: {
-                                raw: "Zohran K. Mamdani",
-                                rarity: "surface",
-                                aliases: ["Mamdani", "Zohran"],
-                                antialiases: []
-                            },
-                            ["Tom Holland"]: {
-                                raw: "Tom Holland",
-                                rarity: "clever",
-                                aliases: ["Spiderman"],
-                                antialiases: [],
-                                description: "He only attended for a short time... Not an alum!"
-                            }
-                        }
+                    ["Alex-Handrah Aimé"]: {
+                        raw: "Alex-Handrah Aimé",
+                        rarity: "deepcut",
+                        aliases: ["Alex-Handrah Aime", "Alex Handrah Aime", "Aime", "Aimé"],
+                        antialiases: []
+                    },
+                    ["Bruce Ames"]: {
+                        raw: "Bruce Ames",
+                        rarity: "rare",
+                        aliases: ["Bruce N. Ames", "Ames"],
+                        antialiases: []
+                    },
+                    ["Wanda Austin"]: {
+                        raw: "Wanda Austin",
+                        rarity: "rare",
+                        aliases: ["Wanda M. Austin", "Austin"],
+                        antialiases: []
+                    },
+                    ["Allen Bard"]: {
+                        raw: "Allen Bard",
+                        rarity: "rare",
+                        aliases: ["Allen J. Bard", "Bard"],
+                        antialiases: []
+                    },
+                    ["Jill Bargonetti"]: {
+                        raw: "Jill Bargonetti",
+                        rarity: "rare",
+                        aliases: ["Dr. Jill Bargonetti", "Bargonetti"],
+                        antialiases: []
+                    },
+                    ["Harold Bloom"]: {
+                        raw: "Harold Bloom",
+                        rarity: "schooler",
+                        aliases: ["Bloom"],
+                        antialiases: []
+                    },
+                    ["Mark Boal"]: {
+                        raw: "Mark Boal",
+                        rarity: "rare",
+                        aliases: ["Boal"],
+                        antialiases: []
+                    },
+                    ["David Botstein"]: {
+                        raw: "David Botstein",
+                        rarity: "rare",
+                        aliases: ["Botstein"],
+                        antialiases: []
+                    },
+                    ["Rose Marie Bravo"]: {
+                        raw: "Rose Marie Bravo",
+                        rarity: "rare",
+                        aliases: ["Bravo"],
+                        antialiases: []
+                    },
+                    ["Bert Brodsky"]: {
+                        raw: "Bert Brodsky",
+                        rarity: "deepcut",
+                        aliases: ["Brodsky"],
+                        antialiases: []
+                    },
+                    ["Harold Brown"]: {
+                        raw: "Harold Brown",
+                        rarity: "rare",
+                        aliases: ["Brown"],
+                        antialiases: []
+                    },
+                    ["Stokely Carmichael"]: {
+                        raw: "Stokely Carmichael",
+                        rarity: "schooler",
+                        aliases: ["Kwame Ture", "Carmichael", "Ture"],
+                        antialiases: []
+                    },
+                    ["Majora Carter"]: {
+                        raw: "Majora Carter",
+                        rarity: "schooler",
+                        aliases: ["Carter"],
+                        antialiases: []
+                    },
+                    ["Kirby Chin"]: {
+                        raw: "Kirby Chin",
+                        rarity: "deepcut",
+                        aliases: ["Chin"],
+                        antialiases: []
+                    },
+                    ["Mary Cirillo-Goldberg"]: {
+                        raw: "Mary Cirillo-Goldberg",
+                        rarity: "deepcut",
+                        aliases: ["Mary Cirillo Goldberg", "Cirillo-Goldberg", "Cirillo Goldberg", "Mary Cirillo"],
+                        antialiases: []
+                    },
+                    ["Leon N. Cooper"]: {
+                        raw: "Leon N. Cooper",
+                        rarity: "schooler",
+                        aliases: ["Leon Cooper", "Cooper"],
+                        antialiases: []
+                    },
+                    ["Jon Cryer"]: {
+                        raw: "Jon Cryer",
+                        rarity: "surface",
+                        aliases: ["Jon C. Cryer", "Cryer"],
+                        antialiases: []
+                    },
+                    ["Richard Danzig"]: {
+                        raw: "Richard Danzig",
+                        rarity: "rare",
+                        aliases: ["Danzig"],
+                        antialiases: []
+                    },
+                    ["Bobby Darin"]: {
+                        raw: "Bobby Darin",
+                        rarity: "surface",
+                        aliases: ["Darin", "Walden Robert Cassotto"],
+                        antialiases: []
+                    },
+                    ["Neil deGrasse Tyson"]: {
+                        raw: "Neil deGrasse Tyson",
+                        rarity: "surface",
+                        aliases: ["deGrasse Tyson", "Tyson", "Neil Tyson"],
+                        antialiases: []
+                    },
+                    ["Samuel R. Delany"]: {
+                        raw: "Samuel R. Delany",
+                        rarity: "schooler",
+                        aliases: ["Samuel Delany", "Delany"],
+                        antialiases: []
+                    },
+                    ["E.L. Doctorow"]: {
+                        raw: "E.L. Doctorow",
+                        rarity: "schooler",
+                        aliases: ["E. L. Doctorow", "Edgar Lawrence Doctorow", "Doctorow"],
+                        antialiases: []
+                    },
+                    ["Millard Drexler"]: {
+                        raw: "Millard Drexler",
+                        rarity: "rare",
+                        aliases: ["Mickey Drexler", "Drexler"],
+                        antialiases: []
+                    },
+                    ["June Ellenoff O'Neill"]: {
+                        raw: "June Ellenoff O'Neill",
+                        rarity: "deepcut",
+                        aliases: ["June Ellenoff ONeill", "June O'Neill", "June ONeill", "O'Neill", "ONeill", "Ellenoff"],
+                        antialiases: []
+                    },
+                    ["Jon Favreau"]: {
+                        raw: "Jon Favreau",
+                        rarity: "surface",
+                        aliases: ["Favreau"],
+                        antialiases: []
+                    },
+                    ["Sheldon L. Glashow"]: {
+                        raw: "Sheldon L. Glashow",
+                        rarity: "schooler",
+                        aliases: ["Sheldon Glashow", "Glashow"],
+                        antialiases: []
+                    },
+                    ["Roy G. Glauber"]: {
+                        raw: "Roy G. Glauber",
+                        rarity: "rare",
+                        aliases: ["Roy Glauber", "Roy J. Glauber", "Glauber"],
+                        antialiases: []
+                    },
+                    ["Jay Goldberg"]: {
+                        raw: "Jay Goldberg",
+                        rarity: "rare",
+                        aliases: ["Goldberg"],
+                        antialiases: []
+                    },
+                    ["Claudia Goldin"]: {
+                        raw: "Claudia Goldin",
+                        rarity: "schooler",
+                        aliases: ["Goldin"],
+                        antialiases: []
+                    },
+                    ["Rose Goldman-Mage"]: {
+                        raw: "Rose Goldman-Mage",
+                        rarity: "deepcut",
+                        aliases: ["Rose Goldman Mage", "Goldman-Mage", "Goldman Mage", "Goldman"],
+                        antialiases: []
+                    },
+                    ["Peter M. Goldreich"]: {
+                        raw: "Peter M. Goldreich",
+                        rarity: "rare",
+                        aliases: ["Peter Goldreich", "Goldreich"],
+                        antialiases: []
+                    },
+                    ["Joseph Greenaway"]: {
+                        raw: "Joseph Greenaway",
+                        rarity: "rare",
+                        aliases: ["Joseph A. Greenaway Jr.", "Greenaway"],
+                        antialiases: []
+                    },
+                    ["Sheila Grinnell"]: {
+                        raw: "Sheila Grinnell",
+                        rarity: "deepcut",
+                        aliases: ["Grinnell"],
+                        antialiases: []
+                    },
+                    ["Eli Holzman"]: {
+                        raw: "Eli Holzman",
+                        rarity: "rare",
+                        aliases: ["Holzman"],
+                        antialiases: []
+                    },
+                    ["Esther Hu"]: {
+                        raw: "Esther Hu",
+                        rarity: "deepcut",
+                        aliases: ["Hu"],
+                        antialiases: []
+                    },
+                    ["Russell A. Hulse"]: {
+                        raw: "Russell A. Hulse",
+                        rarity: "rare",
+                        aliases: ["Russell Hulse", "Hulse"],
+                        antialiases: []
+                    },
+                    ["Howard M. Jonas"]: {
+                        raw: "Howard M. Jonas",
+                        rarity: "rare",
+                        aliases: ["Howard Jonas", "Jonas"],
+                        antialiases: []
+                    },
+                    ["Ellen Kaden"]: {
+                        raw: "Ellen Kaden",
+                        rarity: "deepcut",
+                        aliases: ["Kaden"],
+                        antialiases: []
+                    },
+                    ["Michael Kay"]: {
+                        raw: "Michael Kay",
+                        rarity: "schooler",
+                        aliases: ["Kay"],
+                        antialiases: []
+                    },
+                    ["Raymond King"]: {
+                        raw: "Raymond King",
+                        rarity: "deepcut",
+                        aliases: ["King"],
+                        antialiases: []
+                    },
+                    ["Leonard Kleinrock"]: {
+                        raw: "Leonard Kleinrock",
+                        rarity: "schooler",
+                        aliases: ["Kleinrock"],
+                        antialiases: []
+                    },
+                    ["Alan \"Buz\" Kohan"]: {
+                        raw: "Alan \"Buz\" Kohan",
+                        rarity: "deepcut",
+                        aliases: ["Alan Buz Kohan", "Buz Kohan", "Alan Kohan", "Buz", "Kohan"],
+                        antialiases: []
+                    },
+                    ["King Lai"]: {
+                        raw: "King Lai",
+                        rarity: "deepcut",
+                        aliases: ["Lai"],
+                        antialiases: []
+                    },
+                    ["Leslie B. Lamport"]: {
+                        raw: "Leslie B. Lamport",
+                        rarity: "schooler",
+                        aliases: ["Leslie Lamport", "Lamport"],
+                        antialiases: []
+                    },
+                    ["Leonard Lauder"]: {
+                        raw: "Leonard Lauder",
+                        rarity: "schooler",
+                        aliases: ["Leonard A. Lauder", "Lauder"],
+                        antialiases: []
+                    },
+                    ["Ronald Lauder"]: {
+                        raw: "Ronald Lauder",
+                        rarity: "schooler",
+                        aliases: ["Ronald S. Lauder", "Lauder"],
+                        antialiases: []
+                    },
+                    ["Min Jin Lee"]: {
+                        raw: "Min Jin Lee",
+                        rarity: "surface",
+                        aliases: ["Lee"],
+                        antialiases: []
+                    },
+                    ["Robert J. Lefkowitz"]: {
+                        raw: "Robert J. Lefkowitz",
+                        rarity: "schooler",
+                        aliases: ["Robert Lefkowitz", "Lefkowitz"],
+                        antialiases: []
+                    },
+                    ["Joseph Lelyveld"]: {
+                        raw: "Joseph Lelyveld",
+                        rarity: "rare",
+                        aliases: ["Lelyveld"],
+                        antialiases: []
+                    },
+                    ["Robert Levinson"]: {
+                        raw: "Robert Levinson",
+                        rarity: "schooler",
+                        aliases: ["Bob Levinson", "Levinson"],
+                        antialiases: []
+                    },
+                    ["Ann Lewnes"]: {
+                        raw: "Ann Lewnes",
+                        rarity: "rare",
+                        aliases: ["Lewnes"],
+                        antialiases: []
+                    },
+                    ["Daniel Libeskind"]: {
+                        raw: "Daniel Libeskind",
+                        rarity: "schooler",
+                        aliases: ["Libeskind"],
+                        antialiases: []
+                    },
+                    ["Phil Libin"]: {
+                        raw: "Phil Libin",
+                        rarity: "rare",
+                        aliases: ["Libin"],
+                        antialiases: []
+                    },
+                    ["Andrew Lo"]: {
+                        raw: "Andrew Lo",
+                        rarity: "rare",
+                        aliases: ["Dr. Andrew Lo", "Andrew W. Lo", "Lo"],
+                        antialiases: []
+                    },
+                    ["Nita M. Lowey"]: {
+                        raw: "Nita M. Lowey",
+                        rarity: "schooler",
+                        aliases: ["Nita Lowey", "Lowey"],
+                        antialiases: []
+                    },
+                    ["Stanley Manne"]: {
+                        raw: "Stanley Manne",
+                        rarity: "rare",
+                        aliases: ["Manne"],
+                        antialiases: []
+                    },
+                    ["Donald Marron"]: {
+                        raw: "Donald Marron",
+                        rarity: "rare",
+                        aliases: ["Donald B. Marron", "Marron"],
+                        antialiases: []
+                    },
+                    ["Anthony Marx"]: {
+                        raw: "Anthony Marx",
+                        rarity: "rare",
+                        aliases: ["Anthony W. Marx", "Marx"],
+                        antialiases: []
+                    },
+                    ["Barry Mazur"]: {
+                        raw: "Barry Mazur",
+                        rarity: "rare",
+                        aliases: ["Mazur"],
+                        antialiases: []
+                    },
+                    ["Ira Millstein"]: {
+                        raw: "Ira Millstein",
+                        rarity: "rare",
+                        aliases: ["Ira M. Millstein", "Millstein"],
+                        antialiases: []
+                    },
+                    ["Marvin Minsky"]: {
+                        raw: "Marvin Minsky",
+                        rarity: "schooler",
+                        aliases: ["Minsky"],
+                        antialiases: []
+                    },
+                    ["Robert A. Moog"]: {
+                        raw: "Robert A. Moog",
+                        rarity: "surface",
+                        aliases: ["Bob Moog", "Robert Moog", "Moog"],
+                        antialiases: []
+                    },
+                    ["Donald Orkand"]: {
+                        raw: "Donald Orkand",
+                        rarity: "krillion",
+                        aliases: ["Orkand"],
+                        antialiases: []
+                    },
+                    ["H. David Politzer"]: {
+                        raw: "H. David Politzer",
+                        rarity: "schooler",
+                        aliases: ["Hugh David Politzer", "David Politzer", "Politzer"],
+                        antialiases: []
+                    },
+                    ["Dawn Porter"]: {
+                        raw: "Dawn Porter",
+                        rarity: "rare",
+                        aliases: ["Porter"],
+                        antialiases: []
+                    },
+                    ["Richard Price"]: {
+                        raw: "Richard Price",
+                        rarity: "schooler",
+                        aliases: ["Price"],
+                        antialiases: []
+                    },
+                    ["Karin Rabe"]: {
+                        raw: "Karin Rabe",
+                        rarity: "deepcut",
+                        aliases: ["Karin M. Rabe", "Rabe"],
+                        antialiases: []
+                    },
+                    ["Stuart A. Rice"]: {
+                        raw: "Stuart A. Rice",
+                        rarity: "rare",
+                        aliases: ["Stuart Rice", "Rice"],
+                        antialiases: []
+                    },
+                    ["Eric Rose"]: {
+                        raw: "Eric Rose",
+                        rarity: "rare",
+                        aliases: ["Eric A. Rose", "Rose"],
+                        antialiases: []
+                    },
+                    ["William Safire"]: {
+                        raw: "William Safire",
+                        rarity: "schooler",
+                        aliases: ["Safire"],
+                        antialiases: []
+                    },
+                    ["David Saperstein"]: {
+                        raw: "David Saperstein",
+                        rarity: "rare",
+                        aliases: ["Rabbi David Saperstein", "Saperstein"],
+                        antialiases: []
+                    },
+                    ["Melvin Schwartz"]: {
+                        raw: "Melvin Schwartz",
+                        rarity: "schooler",
+                        aliases: ["Schwartz"],
+                        antialiases: []
+                    },
+                    ["Martha Shelley"]: {
+                        raw: "Martha Shelley",
+                        rarity: "rare",
+                        aliases: ["Shelley"],
+                        antialiases: []
+                    },
+                    ["William Sherman"]: {
+                        raw: "William Sherman",
+                        rarity: "deepcut",
+                        aliases: ["Sherman"],
+                        antialiases: []
+                    },
+                    ["Dava Sobel"]: {
+                        raw: "Dava Sobel",
+                        rarity: "schooler",
+                        aliases: ["Sobel"],
+                        antialiases: []
+                    },
+                    ["Mark Sourian"]: {
+                        raw: "Mark Sourian",
+                        rarity: "deepcut",
+                        aliases: ["Sourian"],
+                        antialiases: []
+                    },
+                    ["Bernard L. Stein"]: {
+                        raw: "Bernard L. Stein",
+                        rarity: "deepcut",
+                        aliases: ["Bernard Stein", "Stein"],
+                        antialiases: []
+                    },
+                    ["Lisa Su"]: {
+                        raw: "Lisa Su",
+                        rarity: "surface",
+                        aliases: ["Dr. Lisa Su", "Su"],
+                        antialiases: []
+                    },
+                    ["William Taubman"]: {
+                        raw: "William Taubman",
+                        rarity: "rare",
+                        aliases: ["Taubman"],
+                        antialiases: []
+                    },
+                    ["Lawrence Tesler"]: {
+                        raw: "Lawrence Tesler",
+                        rarity: "schooler",
+                        aliases: ["Larry Tesler", "Tesler"],
+                        antialiases: []
+                    },
+                    ["David Viniar"]: {
+                        raw: "David Viniar",
+                        rarity: "rare",
+                        aliases: ["David A. Viniar", "Viniar"],
+                        antialiases: []
+                    },
+                    ["Steven Weinberg"]: {
+                        raw: "Steven Weinberg",
+                        rarity: "schooler",
+                        aliases: ["Weinberg"],
+                        antialiases: []
+                    },
+                    ["Gene Weingarten"]: {
+                        raw: "Gene Weingarten",
+                        rarity: "rare",
+                        aliases: ["Weingarten"],
+                        antialiases: []
+                    },
+                    ["Judith Weintraub Younger"]: {
+                        raw: "Judith Weintraub Younger",
+                        rarity: "deepcut",
+                        aliases: ["Judith Younger", "Younger", "Weintraub Younger"],
+                        antialiases: []
+                    },
+                    ["George Yancopoulos"]: {
+                        raw: "George Yancopoulos",
+                        rarity: "rare",
+                        aliases: ["George D. Yancopoulos", "Dr. George Yancopoulos", "Yancopoulos"],
+                        antialiases: []
+                    },
+                    ["Charles Yanofsky"]: {
+                        raw: "Charles Yanofsky",
+                        rarity: "rare",
+                        aliases: ["Yanofsky"],
+                        antialiases: []
+                    },
+                    ["Norton Zinder"]: {
+                        raw: "Norton Zinder",
+                        rarity: "rare",
+                        aliases: ["Norton D. Zinder", "Zinder"],
+                        antialiases: []
+                    }
+                }
             },
             {
                 prompt: "Name a PSAL sport that Bronx Science offers. (With gender)",
