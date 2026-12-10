@@ -10,6 +10,8 @@ if you don't know what krillion is, (https://krillion.io), it's basically a triv
 
 i themed the entire website around google classroom, since that's what my school uses. each point is an assignment, and the rarer the answer, the more assignments your complete (higher points)! 
 
+it's google classroom  ---> **THEMED** <---- so not every button is functional
+
 answers are local, so you can cheat all you want... but that's no fun
 
 > *built in svelte 5/ts/scss
