@@ -15,6 +15,9 @@ answers are local, so you can cheat all you want... but that's no fun
 > *built in svelte 5/ts/scss
 <br /> deployed on cloudflare workers*
 
+how to play:
+click on question set 1 under the "Classes" section!
+
 chrome/mobile chrome compatible; other browsers may not have the best experience!
 
 ### AI USAGE
